@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Химчистка авто Несвиж</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: местный мастер, говорит от себя — коротко и по делу
+   IDEA: ночной бокс детейлинга — тёмный зал, оранжевый свет, пена на кузове
+   PICTURE: машина в пене на первом экране, реальные фото «до/после»
+   COLOUR/TYPE: #0B0B0C, графит #141416, оранжевый #F26A1B; Unbounded + Manrope
+   LAYOUT: бенто, крупные списки, карточки 01–04 (по референсам заказчика) */
+:root{color-scheme:dark;--bg:#0b0b0c;--s1:#141416;--s2:#1c1c1f;--line:#2a2a2e;--or:#f26a1b;--or2:#ff8a3d;--ink:#fff;--mut:#8c8c93;--mut2:#5a5a60;--r:16px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.band{padding:0 0 120px}
+.h{font-family:Unbounded,sans-serif;text-transform:uppercase;line-height:1.08;margin:0;text-wrap:balance}
+.h2{font-size:clamp(28px,4.2vw,52px);font-weight:500}
+.kick{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin:0 0 18px}
+.mut{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:18px 26px;border-radius:10px;border:1px solid transparent;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;background:none;min-height:48px;transition:transform .15s,background .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--or2);outline-offset:3px}
+.btn-or{background:var(--or)}.btn-or:hover{background:var(--or2)}
+.btn-light{background:#fff;color:var(--bg)}
+.btn-dark{background:var(--bg)}
+.btn-ghost{border-color:rgba(255,255,255,.25)}
+.arr{display:inline-block;transform:rotate(-45deg);font-size:16px}
+.btn-light .arr{color:var(--or)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r)}
+.hi{background:var(--or);border-color:var(--or)}
+.pic{position:relative;overflow:hidden;border-radius:var(--r);background:var(--s2)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.45))}
+.note{font-size:13px;color:var(--mut2);margin:16px 0 0}
+.credit{font-size:11px;color:var(--mut2)}
+
+/* header */
+.hdr{position:absolute;inset:0 0 auto;z-index:5}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:22px;padding-bottom:22px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:40px;height:44px;flex:none}
+.logo b{display:block;font:700 15px Unbounded;letter-spacing:.02em}
+.logo small{display:block;font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.nav{display:flex;gap:32px;font-size:14px;font-weight:500}
+.nav a{opacity:.8}.nav a:hover{opacity:1;color:var(--or2)}
+.hr{display:flex;align-items:center;gap:14px}
+.tel{text-align:right;line-height:1.3}.tel b{font-size:15px;white-space:nowrap}.tel small{display:block;font-size:11px;color:var(--mut)}
+.ico{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.ico:hover{border-color:var(--or)}
+.burger{display:none;width:44px;height:44px;border-radius:10px;background:var(--or);border:0;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger i{width:18px;height:2px;background:#fff;border-radius:1px}
+.menu{position:fixed;inset:0;z-index:20;background:rgba(11,11,12,.97);display:none;flex-direction:column;padding:96px 24px 32px;gap:8px}
+.menu.open{display:flex}
+.menu a{font:500 26px Unbounded;text-transform:uppercase;padding:12px 0;border-bottom:1px solid var(--line)}
+.menu .x{position:absolute;top:24px;right:24px}
+
+/* hero */
+.hero{position:relative;min-height:min(920px,100svh);display:flex;flex-direction:column;justify-content:flex-end;padding:140px 0 56px;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(60% 50% at 50% 45%,rgba(242,106,27,.18),transparent 70%),linear-gradient(180deg,rgba(11,11,12,.8) 0%,rgba(11,11,12,.35) 22%,rgba(11,11,12,.55) 48%,rgba(11,11,12,.92) 72%,var(--bg) 90%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;background:rgba(11,11,12,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);font-size:13px;font-weight:500}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--or)}
+.h1{font:700 clamp(46px,11.6vw,142px)/.92 Unbounded;letter-spacing:-.02em;margin:0;text-transform:uppercase}
+.h1 .hy{display:none}
+.hrow{display:grid;grid-template-columns:1fr auto auto;gap:32px;align-items:center;margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+.hrow p{margin:0;max-width:360px;font-size:15px;color:rgba(255,255,255,.75)}
+.slog{font:500 20px Unbounded;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+.ctas{display:flex;gap:12px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:240px;gap:16px;padding-top:40px}
+.stat{padding:28px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;text-align:right}
+.stat b{font:700 clamp(30px,3.6vw,52px)/1 Unbounded;letter-spacing:-.03em;text-transform:uppercase}
+.stat small{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;max-width:210px}
+.bcta{padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;border-radius:var(--r)}
+.bcta h3{font:600 20px/1.2 Unbounded;text-transform:uppercase;margin:0 0 8px}
+.bcta p{margin:0;font-size:13px;opacity:.9}
+
+/* situations */
+.headrow{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:48px;flex-wrap:wrap}
+.headrow>p{max-width:380px;margin:0;color:var(--mut);font-size:15px}
+.sit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sit .card{padding:32px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.sit h3{font:600 20px/1.2 Unbounded;text-transform:uppercase;margin:0}
+.sit .bot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.sit p{margin:8px 0 0;font-size:14px;color:rgba(255,255,255,.6);max-width:220px}
+.sit .hi p{color:#fff}
+.num{font:700 72px/.85 Unbounded;letter-spacing:-.05em;color:rgba(255,255,255,.1);flex:none}
+.hi .num{color:#fff}
+
+/* services */
+.svc{border-top:1px solid rgba(255,255,255,.1)}
+.srow{display:grid;grid-template-columns:40px auto 150px 1fr 220px 140px;align-items:center;gap:24px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.1);transition:background .2s}
+.srow .n{font:500 13px Unbounded;color:var(--mut2)}
+.srow h3{white-space:nowrap;font:400 28px Unbounded;text-transform:uppercase;margin:0;color:rgba(255,255,255,.55);transition:color .2s;display:flex;gap:16px;align-items:center}
+.srow h3::before{content:"→";color:var(--or);font-family:Manrope;font-weight:700;width:0;overflow:hidden;transition:width .2s}
+.srow .pill{height:64px;border-radius:99px}
+.srow .pill::after{display:none}
+.srow .d{font-size:13px;color:var(--mut)}
+.srow .p{font:500 16px Unbounded;text-align:right;white-space:nowrap}
+.srow:hover h3,.srow.on h3{color:#fff;font-weight:600}
+.srow:hover h3::before,.srow.on h3::before{width:28px}
+.srow:hover .n,.srow.on .n,.srow:hover .p,.srow.on .p{color:var(--or)}
+
+/* prices */
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--s1);border:1px solid var(--line)}
+.seg button{border:0;background:none;padding:12px 20px;border-radius:9px;font-weight:600;font-size:13px;cursor:pointer;opacity:.7;min-height:44px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--bg);opacity:1}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pk .card{padding:36px;display:flex;flex-direction:column;gap:28px}
+.pk .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pk h3{font:600 22px Unbounded;text-transform:uppercase;margin:0}
+.tag{background:#fff;color:var(--or);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.price{font:700 40px/1 Unbounded;letter-spacing:-.03em;white-space:nowrap}
+.time{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;opacity:.55;margin-top:8px}
+.hi .time{opacity:.85}
+.pk ul{list-style:none;margin:0;padding:28px 0 0;border-top:1px solid rgba(255,255,255,.1);display:grid;gap:14px;flex:1}
+.hi ul{border-color:rgba(255,255,255,.3)}
+.pk li{display:flex;gap:12px;align-items:center;font-size:15px}
+.pk li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--or);flex:none}
+.hi li::before{background:#fff}
+
+/* works */
+.works{display:grid;grid-template-columns:780fr 404fr;gap:16px}
+.ba{position:relative;aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:#141416;user-select:none;touch-action:pan-y}
+.ba svg,.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba.noimg img,.ba.noimg .bar,.ba.noimg .knob,.ba.noimg input{display:none}
+.ba.noimg::before{content:"Здесь будут фото «до/после»";position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font:500 14px Unbounded;text-transform:uppercase;background:linear-gradient(135deg,#2b2b30,#141416)}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:var(--x,50%);width:56px;height:56px;margin:-28px;border-radius:50%;background:var(--or);display:grid;place-items:center;font-weight:700;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .lb{position:absolute;top:20px;padding:8px 14px;border-radius:8px;font:600 12px Unbounded;pointer-events:none}
+.ba .l1{left:20px;background:rgba(0,0,0,.6)}.ba .l2{right:20px;background:var(--or)}
+.wcard{padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;border-radius:20px}
+.wcard h3{font:600 22px/1.2 Unbounded;text-transform:uppercase;margin:0 0 16px}
+.wcard ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.wcard li{display:flex;gap:12px;font-size:15px}
+.wcard li::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;flex:none;margin-top:9px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.steps li{display:grid;gap:20px;align-content:start}
+.st{display:flex;align-items:center;gap:12px}
+.st i{width:48px;height:48px;border-radius:50%;border:1px solid var(--or);display:grid;place-items:center;font:600 16px Unbounded;font-style:normal;flex:none}
+.steps li:first-child .st i{background:var(--or)}
+.st::after{content:"";height:1px;flex:1;background:rgba(255,255,255,.15)}
+.steps li:last-child .st::after{opacity:0}
+.steps h3{font:600 18px Unbounded;text-transform:uppercase;margin:0}
+.steps p{margin:0;font-size:14px;color:var(--mut)}
+
+/* why */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about{padding:40px;display:flex;flex-direction:column;gap:28px}
+.about p{margin:0;font-size:15px;color:rgba(255,255,255,.75)}
+.about .pic{flex:1;min-height:220px}
+.sign{display:flex;align-items:center;gap:14px}
+.sign svg{width:44px;height:48px;flex:none}
+.sign b{display:block;font:600 15px Unbounded}.sign small{color:var(--mut);font-size:13px}
+.adv{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.adv .card{padding:28px;display:flex;flex-direction:column;justify-content:space-between;min-height:300px;gap:20px}
+.adv h3{font:600 15px/1.25 Unbounded;text-transform:uppercase;margin:0 0 10px}
+.adv p{margin:0;font-size:13px;opacity:.65}.adv .hi p{opacity:.95}
+.adv .num{font-size:96px;color:rgba(255,255,255,.12)}.adv .hi .num{color:#fff}
+
+/* form */
+.quiz{position:relative;overflow:hidden;padding:56px;display:grid;grid-template-columns:420px 1fr;gap:56px;border-radius:28px}
+.quiz::before{content:"";position:absolute;width:520px;height:320px;left:-120px;bottom:-60px;background:var(--or);opacity:.25;filter:blur(120px);border-radius:50%}
+.quiz>*{position:relative}
+.ql{display:flex;flex-direction:column;gap:24px}
+.ql p{margin:0;font-size:15px;color:rgba(255,255,255,.75)}
+.perk{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:14px;background:rgba(242,106,27,.12);border:1px solid rgba(242,106,27,.5);font-weight:600;font-size:14px}
+.perk i{width:36px;height:36px;border-radius:10px;background:var(--or);display:grid;place-items:center;font:700 15px Unbounded;font-style:normal;flex:none}
+form{display:grid;gap:20px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label,.lab{display:grid;gap:10px;font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+select,input[type=text],input[type=tel]{width:100%;padding:17px 18px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:16px;text-transform:none;letter-spacing:0;font-weight:400;appearance:none;min-height:54px}
+input.bad{border-color:var(--or2)}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags button{padding:11px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:none;font-size:13px;font-weight:500;cursor:pointer;text-transform:none;letter-spacing:0;color:#fff;min-height:44px}
+.tags button[aria-pressed=true]{background:var(--or);border-color:var(--or)}
+.fine{font-size:11px;color:var(--mut2);margin:0;text-transform:none;letter-spacing:0;font-weight:400}
+.err{color:var(--or2);font-size:13px;margin:0;display:none}
+.ok{display:none;padding:28px;border-radius:16px;background:rgba(242,106,27,.12);border:1px solid var(--or)}
+.ok h3{font:600 20px Unbounded;margin:0 0 10px;text-transform:uppercase}.ok p{margin:0 0 20px;color:rgba(255,255,255,.8)}
+.ok .acts{display:flex;gap:10px;flex-wrap:wrap}
+.sent form{display:none}.sent .ok{display:block}
+
+/* reviews */
+.rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rv .card{padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:300px}
+.q{font:700 48px/1 Unbounded;color:var(--or);margin-bottom:16px}
+.rv p{margin:0;font-size:16px;color:rgba(255,255,255,.85)}
+.au{display:flex;gap:14px;align-items:center}
+.av{width:44px;height:44px;border-radius:50%;background:var(--s2);border:1px solid var(--line);display:grid;place-items:center;font:600 16px Unbounded;color:var(--or)}
+.au b{display:block}.au small{color:var(--mut);font-size:13px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:380px 1fr;gap:80px}
+.faq .l{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.faq .l p{margin:0;color:rgba(255,255,255,.6);font-size:15px}
+details{border-bottom:1px solid rgba(255,255,255,.1)}
+details:first-child{border-top:1px solid rgba(255,255,255,.1)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;cursor:pointer;font:500 18px Unbounded}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font:700 18px Manrope;flex:none}
+details[open] summary{color:var(--or)}
+details[open] summary::after{content:"–";background:var(--or);border-color:var(--or);color:#fff}
+details p{margin:0 0 26px;max-width:640px;color:rgba(255,255,255,.7);font-size:15px}
+
+/* contacts */
+.cts{display:grid;grid-template-columns:520px 1fr;gap:16px;min-height:520px}
+.ci{padding:44px;border-radius:24px;background:var(--or);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.ci .k{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;opacity:.8;margin:0 0 18px}
+.ci h2{font:600 32px/1.15 Unbounded;text-transform:uppercase;margin:0}
+.ci dl{margin:0;display:grid;gap:16px}
+.ci dl div{display:flex;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.3)}
+.ci dt{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
+.ci dd{margin:0;font-weight:700;text-align:right}
+.ci .b3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ci .b3 .btn{padding:16px 10px}
+.zone{position:relative;border-radius:24px;overflow:hidden;min-height:360px;display:flex;align-items:flex-end;padding:32px}
+.zone>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.zone::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.1),rgba(11,11,12,.85))}
+.zone div{position:relative}
+.zone h3{font:600 26px/1.15 Unbounded;text-transform:uppercase;margin:0 0 10px}
+.zone p{margin:0;color:rgba(255,255,255,.8);max-width:420px}
+footer{border-top:1px solid rgba(255,255,255,.08)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:32px;padding-bottom:40px;font-size:13px;color:var(--mut)}
+footer b{font:500 13px Unbounded;color:#fff}
+.sticky{position:fixed;left:16px;right:16px;bottom:16px;z-index:10;display:none;gap:8px;padding:8px;border-radius:16px;background:rgba(28,28,31,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);box-shadow:0 8px 24px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .3s}
+.sticky .btn{flex:1;padding:15px}
+.sticky.show{transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* responsive */
+@media(max-width:1100px){
+ .nav{display:none}.burger{display:flex}.tel{display:none}
+ .hrow{grid-template-columns:1fr;gap:20px}
+ .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sit,.rv{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .srow{grid-template-columns:40px 1fr 110px 130px;row-gap:8px}
+ .srow .pill{grid-row:1/3;grid-column:3}.srow .sp{display:none}.srow .d{grid-column:2;grid-row:2}.srow .p{grid-column:4;grid-row:1/3}.srow h3{font-size:22px}
+ .pk{grid-template-columns:1fr;max-width:560px}
+ .works,.why,.cts,.faq{grid-template-columns:1fr}
+ .faq{gap:40px}
+ .quiz{grid-template-columns:1fr;gap:40px;padding:40px}
+ .steps{grid-template-columns:1fr;gap:0}
+ .steps li{grid-template-columns:48px 1fr;gap:0 16px}
+ .st{flex-direction:column;grid-row:1/3}.st::after{width:1px;height:auto;flex:1;min-height:24px}
+ .steps h3{padding-top:12px}.steps p{padding:6px 0 28px}
+ .cts{min-height:0}
+}
+@media(max-width:760px){
+ .wrap{padding:0 20px}
+ .band{padding-bottom:72px}
+ .hdr .wrap{padding-top:14px;padding-bottom:14px}
+ .hdr .v2,.hdr .v3,.hdr .hr>.btn{display:none}
+ .logo svg{width:34px;height:38px}.logo b{font-size:13px}.logo small{font-size:9px}
+ .hero{min-height:780px;padding:110px 0 32px}
+ .hero>img{object-position:50% 30%}
+ .chips{gap:6px;margin-bottom:20px}.chip{padding:8px 12px;font-size:12px}
+ .h1{font-size:clamp(44px,15.5vw,64px);line-height:.95}
+ .h1 .br{display:block}.h1 .hy{display:inline}
+ .hrow{border:0;padding-top:0;margin-top:16px;gap:16px}
+ .slog{order:-1;font-size:13px;color:var(--or);white-space:normal}
+ .hrow p{font-size:14px;max-width:none}
+ .ctas{flex-direction:column}
+ .bento{grid-auto-rows:minmax(150px,auto);gap:10px;padding-top:16px}
+ .stat{padding:16px;align-items:flex-start;text-align:left}.stat b{font-size:24px}.stat small{font-size:10px}
+ .bcta{grid-column:1/-1;padding:20px}.bento .m-hide{display:none}
+ .headrow{margin-bottom:28px;gap:16px}
+ .sit,.rv{grid-template-columns:1fr;gap:10px}
+ .sit .card{min-height:0;padding:18px;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:14px}
+ .sit .bot{display:contents}.sit .num{font-size:26px;width:52px}
+ .sit h3{font-size:14px}.sit p{margin-top:4px;font-size:13px}
+ .srow{grid-template-columns:56px 1fr auto;gap:4px 12px;padding:16px 0}
+ .srow .n{display:none}.srow .pill{grid-column:1;grid-row:1/3;height:56px;border-radius:12px}
+ .srow h3{font-size:14px;grid-column:2;white-space:normal}.srow h3::before{display:none}.srow .d{grid-column:2;font-size:12px}.srow .p{grid-column:3;font-size:13px}
+ .srow.on h3{color:var(--or)}
+ .seg{width:100%}.seg button{flex:1;padding:11px 0;font-size:12px}
+ .pk .card{padding:24px;gap:20px}.price{font-size:28px}
+ .ba{aspect-ratio:3/4}
+ .wcard{padding:22px}
+ .adv .card{min-height:190px;padding:16px}.adv h3{font-size:12px}.adv .num{font-size:48px}.adv{gap:10px}.why{gap:10px}
+ .about{padding:24px}
+ .quiz{padding:22px;gap:24px;border-radius:20px}.row2{grid-template-columns:1fr}
+ .rv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+ .rv .card{flex:0 0 85%;scroll-snap-align:start;min-height:240px;padding:22px}
+ .rv p{font-size:14px}
+ summary{font-size:13px;padding:18px 0}summary::after{width:30px;height:30px}
+ .ci{padding:24px}.ci h2{font-size:22px}.ci dl div{flex-direction:column;gap:4px}.ci dd{text-align:left}
+ .zone{min-height:260px;padding:22px}.zone h3{font-size:18px}
+ .sticky{display:flex}
+ footer .wrap{flex-direction:column;align-items:flex-start;padding-bottom:110px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <clipPath id="crSh"><path d="M8 8H112V62C112 96 88 114 60 126C32 114 8 96 8 62Z"/></clipPath>
+  <clipPath id="crRh"><rect x="60" y="0" width="60" height="132"/></clipPath>
+  <symbol id="crest" viewBox="0 0 120 132">
+   <g clip-path="url(#crSh)">
+    <rect width="60" height="132" fill="#E9B53B"/>
+    <g clip-path="url(#crRh)"><rect x="60" width="60" height="132" fill="#2752A6"/>
+     <g transform="rotate(45 90 66)" id="crStripes"></g></g>
+    <g fill="#111"><path d="M44 20 45 12 48.5 16.5 52 10 55.5 16.5 59 12 60 20Z"/><circle cx="51" cy="27" r="7"/><path d="M45 23C40 23 36 26 35 30 39 29 42 30 45 31Z"/><path d="M46 31H60V37H48Z"/><path d="M60 35C50 34 36 28 21 17 24 23 22 27 15 29 22 33 21 37 13 41 21 45 21 49 15 53 23 55 27 59 25 64 35 64 46 61 53 57H60Z"/><path d="M60 57H53C51 63 49 68 44 73H51L54 69 55 75H60Z"/></g>
+    <path d="M16 106C17 97 23 94 31 93L42 84C46 81 51 80 57 80H70C76 80 80 82 85 87L93 93C101 94 105 98 105 106Z" fill="#fff" stroke="#0b0b0c" stroke-width="3" paint-order="stroke"/>
+    <path d="M44 92 51 86H59V92ZM63 86H71C74 86 77 88 80 92H63Z" fill="#0b0b0c"/>
+    <circle cx="36" cy="106" r="8" fill="#0b0b0c"/><circle cx="36" cy="106" r="3" fill="#F26A1B"/><circle cx="86" cy="106" r="8" fill="#0b0b0c"/><circle cx="86" cy="106" r="3" fill="#F26A1B"/>
+   </g>
+   <path d="M8 8H112V62C112 96 88 114 60 126C32 114 8 96 8 62Z" fill="none" stroke="#F26A1B" stroke-width="6" stroke-linejoin="round"/>
+  </symbol>
+ </defs>
+</svg>
+
+<header class="hdr">
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="Clean Car — химчистка авто, Несвиж"><svg><use href="#crest"/></svg><span><b>CLEAN CAR</b><small>химчистка авто · несвиж</small></span></a>
+  <nav class="nav"><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#works">Работы</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav>
+  <div class="hr">
+   <a class="tel" href="tel:+375291473380"><b>+375 (29) 147-33-80</b><small>Владислав · сб–вс</small></a>
+   <a class="ico" href="viber://chat?number=%2B375291473380" aria-label="Viber">Vb</a>
+   <a class="ico v2" href="https://t.me/+375291473380" aria-label="Telegram">Tg</a>
+   <a class="ico v3" href="https://wa.me/375291473380" aria-label="WhatsApp">Wa</a>
+   <a class="btn btn-or" href="#form" style="padding:13px 20px;font-size:12px">Оставить заявку</a>
+   <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+ </div>
+</header>
+<div class="menu" id="menu" role="dialog" aria-label="Меню">
+ <button class="burger x" id="close" aria-label="Закрыть меню" style="display:flex"><i style="transform:translateY(3.5px) rotate(45deg)"></i><i style="transform:translateY(-3.5px) rotate(-45deg)"></i></button>
+ <a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#works">Работы</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
+ <p class="mut" style="margin-top:24px">Владислав · +375 (29) 147-33-80<br>Химчистка по субботам и воскресеньям</p>
+</div>
+
+<main id="top">
+<section class="hero">
+ <img src="img/hero.jpg" alt="Чёрный автомобиль в пене во время мойки" fetchpriority="high">
+ <div class="wrap">
+  <div class="chips"><span class="chip">Заберу и привезу машину</span><span class="chip">Работаю в субботу и воскресенье</span><span class="chip">Перечищу бесплатно, если что-то не так</span></div>
+  <h1 class="h1">Хим<span class="hy">-</span><span class="br"></span>чистка</h1>
+  <div class="hrow">
+   <p>Заберу машину, сделаю химчистку у себя в боксе и привезу обратно чистой. Пятна, запахи, шерсть, соль после зимы — уберу.</p>
+   <div class="slog">Салона и кузова · Несвиж</div>
+   <div class="ctas"><a class="btn btn-or" href="#form">Оставить заявку <span class="arr">→</span></a><a class="btn btn-ghost" href="#prices">Цены</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="bento">
+   <div class="pic m-hide"><img src="img/steam.jpg" alt="Чистка салона паром" loading="lazy"></div>
+   <div class="card stat"><b>Забор</b><small>забираю авто и привожу обратно — вам никуда не нужно ехать</small></div>
+   <div class="pic"><img src="img/foam.jpg" alt="Мойка кузова с пеной" loading="lazy"></div>
+   <div class="card stat"><b>Сб–Вс</b><small>чищу по выходным — заявки принимаю всю неделю</small></div>
+   <div class="card stat"><b>Сам</b><small>делаю всё лично, без конвейера и подмен</small></div>
+   <div class="pic m-hide"><img src="img/seat-clean.jpg" alt="Чистое кожаное сиденье" loading="lazy"></div>
+   <div class="card stat"><b>Сухо</b><small>сушу салон до конца — без сырости и запаха</small></div>
+   <div class="hi bcta"><div><h3>Узнайте цену</h3><p>Оставьте телефон и марку машины — перезвоню и назову точную стоимость</p></div><a class="btn btn-light" href="#form" style="padding:14px">Оставить заявку <span class="arr">→</span></a></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="headrow"><div><p class="kick">/ Когда ко мне обращаются</p><h2 class="h h2">Узнаёте свою<br>машину?</h2></div></div>
+  <div class="sit" id="sit"></div>
+ </div>
+</section>
+
+<section class="band" id="services">
+ <div class="wrap">
+  <div class="headrow"><div><p class="kick">/ Услуги</p><h2 class="h h2">Что делаю</h2></div><p>Только чистка — салон и кузов. Без плёнок и тюнинга: делаю одно и делаю хорошо.</p></div>
+  <div class="svc" id="svc"></div>
+ </div>
+</section>
+
+<section class="band" id="prices">
+ <div class="wrap">
+  <div class="headrow"><div><p class="kick">/ Пакеты и цены</p><h2 class="h h2">Выберите пакет</h2></div>
+   <div class="seg" id="seg" role="group" aria-label="Класс автомобиля"><button aria-pressed="true" data-c="0">Легковой</button><button aria-pressed="false" data-c="1">Кроссовер</button><button aria-pressed="false" data-c="2">Минивэн</button></div></div>
+  <div class="pk" id="pk"></div>
+  <p class="note">* Точную цену назову по телефону — она зависит от размера машины и состояния салона. Забор и возврат авто обсуждаем при звонке.</p>
+ </div>
+</section>
+
+<section class="band" id="works">
+ <div class="wrap">
+  <div class="headrow"><div><p class="kick">/ До и после</p><h2 class="h h2">Мои работы</h2></div><p>Двигайте ползунок, чтобы сравнить.</p></div>
+  <div class="works">
+   <div class="ba" id="ba">
+    <img src="img/before.jpg" alt="Салон до химчистки: грязный ковролин пола" onerror="this.closest('.ba').classList.add('noimg')">
+    <img class="after" src="img/after.jpg" alt="Салон после химчистки: чистый ковролин пола">
+    <div class="bar"></div><div class="knob">‹ ›</div>
+    <span class="lb l1">ДО</span><span class="lb l2">ПОСЛЕ</span>
+    <input type="range" min="0" max="100" value="50" id="baR" aria-label="Сравнить до и после">
+   </div>
+   <div class="hi wcard">
+    <div><h3>Renault: пол салона</h3>
+     <ul><li>Снял передние сиденья, чтобы добраться до всего ковролина</li><li>Вычистил грязь, песок и пятна из ворса</li><li>Высушил салон и собрал обратно</li></ul></div>
+    <a class="btn btn-light" href="#form">Хочу так же <span class="arr">→</span></a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="headrow"><div><p class="kick">/ Как работаю</p><h2 class="h h2">5 шагов до чистого салона</h2></div></div>
+  <ol class="steps" id="steps"></ol>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap why">
+  <div class="card about">
+   <div><p class="kick">/ Обо мне</p><h2 class="h" style="font-size:clamp(24px,3vw,40px);font-weight:500">Чищу,<br>а не маскирую</h2></div>
+   <p>Меня зовут Владислав. Химчисткой занимаюсь сам, по выходным: забираю машину, чищу у себя в боксе и привожу обратно. Не прыскаю ароматизатор поверх грязи — снимаю сиденья, если нужно, вытягиваю грязь из ворса и сушу салон до конца.</p>
+   <div class="pic"><img src="img/dash.jpg" alt="Чистка панели салона кистью" loading="lazy"></div>
+   <div class="sign"><svg><use href="#crest"/></svg><div><b>Владислав Болтуцкий</b><small>химчистка авто, Несвиж</small></div></div>
+  </div>
+  <div class="adv" id="adv"></div>
+ </div>
+</section>
+
+<section class="band" id="form">
+ <div class="wrap">
+  <div class="card quiz" id="qbox">
+   <div class="ql">
+    <div><p class="kick">/ Заявка</p><h2 class="h" style="font-size:clamp(22px,3vw,40px);font-weight:500">Оставьте заявку</h2></div>
+    <p>Напишите, как к вам обращаться, телефон и какая у вас машина. Перезвоню, уточню детали, назову цену и договоримся на ближайшие выходные.</p>
+    <div class="perk"><i>→</i>Заберу машину сам — вам никуда не нужно ехать</div>
+   </div>
+   <div>
+    <form id="lead" novalidate>
+     <div class="row2">
+      <label>Имя<input type="text" id="fName" placeholder="Как к вам обращаться" autocomplete="name"></label>
+      <label>Телефон *<input type="tel" id="fTel" placeholder="+375 (__) ___-__-__" autocomplete="tel" inputmode="tel"></label>
+     </div>
+     <div class="row2">
+      <label>Машина *<input type="text" id="fCar" placeholder="Марка, модель, год"></label>
+      <label>Что нужно<select id="fWhat"><option>Комплекс: салон + кузов</option><option>Только химчистка салона</option><option>Только мойка кузова</option><option>Перед продажей</option><option>Пока не знаю — проконсультируйте</option></select></label>
+     </div>
+     <div class="lab">Что беспокоит<div class="tags" id="tags"></div></div>
+     <div class="lab">Как удобнее связаться<div class="tags" id="via"></div></div>
+     <p class="err" id="err">Заполните телефон и машину — без них не смогу перезвонить.</p>
+     <button class="btn btn-or" type="submit">Оставить заявку <span class="arr">→</span></button>
+     <p class="fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+    </form>
+    <div class="ok" role="status">
+     <h3>Заявка принята</h3>
+     <p id="okText"></p>
+     <div class="acts"><a class="btn btn-light" id="okWa" href="https://wa.me/375291473380">Продублировать в WhatsApp</a><a class="btn btn-ghost" href="tel:+375291473380">+375 (29) 147-33-80</a></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="reviews">
+ <div class="wrap">
+  <div class="headrow"><div><p class="kick">/ Отзывы</p><h2 class="h h2">Что говорят клиенты</h2></div></div>
+  <div class="rv" id="rv"></div>
+  <p class="note">Отзывы-образцы для вёрстки. Перед запуском замените реальными скриншотами из мессенджеров.</p>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap faq">
+  <div class="l"><div><p class="kick">/ Вопросы</p><h2 class="h" style="font-size:clamp(28px,3vw,40px);font-weight:500">Частые вопросы</h2></div><p>Не нашли ответ? Позвоните или напишите мне — отвечу.</p><a class="btn btn-ghost" href="tel:+375291473380">+375 (29) 147-33-80</a></div>
+  <div id="faqL"></div>
+ </div>
+</section>
+
+<section class="band" id="contacts" style="padding-bottom:80px">
+ <div class="wrap cts">
+  <div class="ci">
+   <div><p class="k">/ Контакты</p><h2>Позвоните —<br>заберу машину</h2></div>
+   <dl><div><dt>Мастер</dt><dd>Владислав Болтуцкий</dd></div><div><dt>Телефон</dt><dd><a href="tel:+375291473380">+375 (29) 147-33-80</a></dd></div><div><dt>Город</dt><dd>Несвиж</dd></div><div><dt>Химчистка</dt><dd>суббота и воскресенье</dd></div></dl>
+   <div class="b3"><a class="btn btn-light" href="viber://chat?number=%2B375291473380">Viber</a><a class="btn btn-dark" href="https://t.me/+375291473380">Telegram</a><a class="btn btn-dark" href="https://wa.me/375291473380">WhatsApp</a></div>
+  </div>
+  <div class="zone">
+   <img src="img/headlight.jpg" alt="Мастер протирает фару автомобиля" loading="lazy">
+   <div><h3>Забираю авто по Несвижу</h3><p>Договоримся на субботу или воскресенье — приеду, заберу машину и верну её чистой и сухой.</p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><a class="logo" href="#top"><svg><use href="#crest"/></svg><span><b>CLEAN CAR</b><small>химчистка авто · несвиж</small></span></a><span>Владислав Болтуцкий · +375 (29) 147-33-80 · сб–вс</span><span class="credit">Фото: Unsplash. Фото «до/после» — работа мастера.</span></div></footer>
+
+<div class="sticky" id="sticky"><a class="btn btn-or" href="#form">Оставить заявку <span class="arr">→</span></a><a class="ico" href="tel:+375291473380" style="width:48px;height:48px;border-radius:10px" aria-label="Позвонить">Тел</a></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// stripes in crest: 10 bands gold/blue/red
+$('#crStripes').innerHTML=Array.from({length:18},(_,i)=>`<rect x="${i*10}" y="-40" width="10" height="220" fill="${['#C8312B','#E9B53B','#2752A6'][i%3]}"/>`).join('');
+
+const SIT=[['Продаёте авто','Чистый салон — аргумент в торге. Машину покупают быстрее и дороже.'],['Купили б/у','Не хотите ездить в чужой грязи и запахах прошлого владельца.'],['Дети в машине','Крошки, сок, следы от кресла и обуви на спинках сидений.'],['Возите собаку','Шерсть въелась в ворс, запах не уходит даже с ароматизатором.'],['Пролили или курили','Кофе, молоко, табак. Убираю пятно и запах, а не маскирую.'],['После зимы','Соль, песок, мокрые ковры. Привожу салон в порядок к весне.']];
+$('#sit').innerHTML=SIT.map(([t,d],i)=>`<div class="card${i===2?' hi':''}"><div><h3>${t}</h3></div><div class="bot"><p>${d}</p><span class="num">0${i+1}</span></div></div>`).join('');
+
+const SVC=[['Химчистка салона','сиденья, потолок, пол, двери, багажник','seat-work'],['Детейлинг-мойка','ручная двухфазная мойка кузова','foam'],['Чистка и уход за кожей','очистка + питательный крем','leather'],['Удаление запахов','табак, животные, сырость','interior'],['Диски, мотор, битум','арки, моторный отсек, следы насекомых','tire']];
+$('#svc').innerHTML=SVC.map(([n,d,img],i)=>`<a class="srow${i===0?' on':''}" href="#form"><span class="n">0${i+1}</span><h3>${n}</h3><span class="pic pill"><img src="img/${img}.jpg" alt="" loading="lazy"></span><span class="sp"></span><span class="d">${d}</span><span class="p">от ХХ BYN</span></a>`).join('');
+
+// цены: впишите свои [легковой, кроссовер, минивэн]
+const PK=[['Освежить','за 3–4 часа',['ХХ','ХХ','ХХ'],['Детейлинг-мойка кузова','Уборка салона пылесосом','Чистка пластика и стёкол','Коврики']],['Комплекс','за 1 день',['ХХ','ХХ','ХХ'],['Полная химчистка салона','Потолок, сиденья, пол, двери','Багажник','Детейлинг-мойка кузова','Сушка салона']],['Перед продажей','за 1 день',['ХХ','ХХ','ХХ'],['Всё из «Комплекса»','Удаление запахов','Мойка моторного отсека','Чистка дисков и арок','Удаление битума']]];
+let cls=0;
+const drawPk=()=>{$('#pk').innerHTML=PK.map(([n,t,p,b],i)=>`<div class="card${i===1?' hi':''}"><div class="top"><h3>${n}</h3>${i===1?'<span class="tag">Чаще всего</span>':''}</div><div><div class="price">от ${p[cls]} BYN</div><div class="time">${t}</div></div><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${i===1?'btn-light':'btn-ghost'}" href="#form" data-pk="${n}">Оставить заявку <span class="arr">→</span></a></div>`).join('')};
+drawPk();
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cls=+b.dataset.c;$('#seg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawPk()});
+$('#pk').addEventListener('click',e=>{const a=e.target.closest('[data-pk]');if(!a)return;const s=$('#fWhat');const m={'Освежить':2,'Комплекс':0,'Перед продажей':3}[a.dataset.pk];if(m!=null)s.selectedIndex=m});
+
+const ba=$('#ba'),baR=$('#baR');
+baR.addEventListener('input',()=>ba.style.setProperty('--x',baR.value+'%'));
+
+const STEPS=[['Заявка','Оставляете телефон и марку машины на сайте или звоните'],['Звонок','Перезваниваю, уточняю состояние салона, называю цену и день'],['Забираю','В субботу или воскресенье приезжаю и забираю машину'],['Чищу','Делаю химчистку у себя в боксе и полностью сушу салон'],['Привожу','Возвращаю чистую машину — принимаете работу на месте']];
+$('#steps').innerHTML=STEPS.map(([t,d],i)=>`<li><div class="st"><i>${i+1}</i></div><h3>${t}</h3><p>${d}</p></li>`).join('');
+
+const ADV=[['Забор и возврат','Не нужно ехать и ждать — заберу машину и привезу обратно'],['Делаю сам','Один мастер от начала до конца — знаю, что сделано с вашей машиной'],['Полная сушка','Отдаю салон сухим — без сырости, запаха и плесени'],['Гарантия','Пятно, которое обещал вывести, осталось — перечищу бесплатно']];
+$('#adv').innerHTML=ADV.map(([t,d],i)=>`<div class="card${i===2?' hi':''}"><div><h3>${t}</h3><p>${d}</p></div><span class="num">0${i+1}</span></div>`).join('');
+
+const mkTags=(el,list,single,def)=>{el.innerHTML=list.map((t,i)=>`<button type="button" aria-pressed="${i===def}">${t}</button>`).join('');el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(single)el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')})};
+mkTags($('#tags'),['Пятна','Запах','Шерсть','Грязь после зимы','Продаю авто','Просто освежить'],false,-1);
+mkTags($('#via'),['Позвонить','Viber','Telegram','WhatsApp'],true,0);
+const picked=el=>[...el.querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent);
+$('#lead').addEventListener('submit',e=>{e.preventDefault();
+ const tel=$('#fTel'),car=$('#fCar');const okTel=tel.value.replace(/\D/g,'').length>=9,okCar=car.value.trim().length>1;
+ tel.classList.toggle('bad',!okTel);car.classList.toggle('bad',!okCar);
+ if(!okTel||!okCar){$('#err').style.display='block';(okTel?car:tel).focus();return}
+ $('#err').style.display='none';
+ const name=$('#fName').value.trim(),tags=picked($('#tags')),via=picked($('#via'))[0]||'Позвонить';
+ const msg=`Заявка на химчистку\nИмя: ${name||'—'}\nТелефон: ${tel.value.trim()}\nМашина: ${car.value.trim()}\nНужно: ${$('#fWhat').value}${tags.length?'\nБеспокоит: '+tags.join(', '):''}\nСвязь: ${via}`;
+ $('#okText').textContent=`${name?name+', с':'С'}пасибо! Я свяжусь с вами (${via.toLowerCase()}) по номеру ${tel.value.trim()}, назову цену для ${car.value.trim()} и договоримся на субботу или воскресенье.`;
+ $('#okWa').href='https://wa.me/375291473380?text='+encodeURIComponent(msg);
+ $('#qbox').classList.add('sent');$('#qbox').scrollIntoView({block:'center'})});
+
+const RV=[['Андрей','VW Passat B6','Сиденья после двух детей были в ужасном состоянии. Забрал машину утром, вечером привёз — как новые, без запаха сырости.'],['Ольга','Renault Duster','Возим собаку, шерсть была везде. Вычистил полностью, даже в щелях. И не пришлось никуда ехать.'],['Сергей','Skoda Octavia A7','Готовил машину к продаже. После химчистки продал за неделю и без торга по салону.']];
+$('#rv').innerHTML=RV.map(([n,c,t])=>`<div class="card"><div><div class="q">«</div><p>${t}</p></div><div class="au"><span class="av">${n[0]}</span><div><b>${n}</b><small>${c}</small></div></div></div>`).join('');
+
+const FAQ=[['Как узнать цену?','Оставьте заявку или позвоните: уточню машину и состояние салона и сразу назову цену.'],['Когда вы работаете?','Химчистку делаю по выходным — в субботу и воскресенье. Заявки принимаю всю неделю, на выходные лучше записаться заранее.'],['Как вы забираете машину?','Договариваемся на субботу или воскресенье, я приезжаю, забираю машину и после чистки привожу обратно.'],['Сколько по времени?','Комплексная химчистка — обычно один выходной день вместе с сушкой. При сильном загрязнении скажу заранее, если понадобится больше.'],['Не будет ли сырости в салоне?','Нет. Грязная вода вытягивается из ворса, затем салон сушится до конца. Машину отдаю сухой.'],['Выведете ли старые пятна?','Большинство — да: кофе, сок, грязь, следы обуви. Следы ручки, краски и прожоги не выводятся — честно скажу при звонке.'],['Что делать с детским креслом?','Сниму перед чисткой и поставлю обратно. Само кресло тоже можно почистить — скажите при заявке.']];
+$('#faqL').innerHTML=FAQ.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+const menu=$('#menu'),bur=$('#burger');
+const setMenu=o=>{menu.classList.toggle('open',o);bur.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+bur.addEventListener('click',()=>setMenu(true));$('#close').addEventListener('click',()=>setMenu(false));
+menu.addEventListener('click',e=>{if(e.target.tagName==='A')setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+const sticky=$('#sticky');
+const io=new IntersectionObserver(([en])=>sticky.classList.toggle('show',!en.isIntersecting));io.observe($('.hero'));
+}
+</script>
+</body>
+</html>
