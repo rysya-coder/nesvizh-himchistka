@@ -460,6 +460,7 @@ footer b{font:500 13px Unbounded;color:#fff}
      </div>
      <div class="lab">Что беспокоит<div class="tags" id="tags"></div></div>
      <div class="lab">Как удобнее связаться<div class="tags" id="via"></div></div>
+     <input type="text" id="fHp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
      <p class="err" id="err">Заполните телефон и машину — без них не смогу перезвонить.</p>
      <button class="btn btn-or" type="submit">Оставить заявку <span class="arr">→</span></button>
      <p class="fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
@@ -542,15 +543,28 @@ const mkTags=(el,list,single,def)=>{el.innerHTML=list.map((t,i)=>`<button type="
 mkTags($('#tags'),['Пятна','Запах','Шерсть','Грязь после зимы','Продаю авто','Просто освежить'],false,-1);
 mkTags($('#via'),['Позвонить','Viber','Telegram','WhatsApp'],true,0);
 const picked=el=>[...el.querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent);
-$('#lead').addEventListener('submit',e=>{e.preventDefault();
+const LEAD_URL='https://whrxfqhmtgmyjpdegffm.supabase.co/functions/v1/nesvizh-lead';
+$('#lead').addEventListener('submit',async e=>{e.preventDefault();
  const tel=$('#fTel'),car=$('#fCar');const okTel=tel.value.replace(/\D/g,'').length>=9,okCar=car.value.trim().length>1;
  tel.classList.toggle('bad',!okTel);car.classList.toggle('bad',!okCar);
- if(!okTel||!okCar){$('#err').style.display='block';(okTel?car:tel).focus();return}
+ if(!okTel||!okCar){$('#err').textContent='Заполните телефон и машину — без них не смогу перезвонить.';$('#err').style.display='block';(okTel?car:tel).focus();return}
  $('#err').style.display='none';
+ const btn=$('#lead button[type=submit]');if(btn.disabled)return;
  const name=$('#fName').value.trim(),tags=picked($('#tags')),via=picked($('#via'))[0]||'Позвонить';
  const msg=`Заявка на химчистку\nИмя: ${name||'—'}\nТелефон: ${tel.value.trim()}\nМашина: ${car.value.trim()}\nНужно: ${$('#fWhat').value}${tags.length?'\nБеспокоит: '+tags.join(', '):''}\nСвязь: ${via}`;
- $('#okText').textContent=`${name?name+', с':'С'}пасибо! Я свяжусь с вами (${via.toLowerCase()}) по номеру ${tel.value.trim()}, назову цену для ${car.value.trim()} и договоримся на субботу или воскресенье.`;
+ btn.disabled=true;const label=btn.innerHTML;btn.textContent='Отправляю…';
+ let sent=false;
+ try{const r=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,tel:tel.value.trim(),car:car.value.trim(),what:$('#fWhat').value,tags,via,hp:$('#fHp').value})});sent=r.ok}catch(_){}
+ btn.disabled=false;btn.innerHTML=label;
  $('#okWa').href='https://wa.me/375291473380?text='+encodeURIComponent(msg);
+ if(sent){
+  $('#qbox .ok h3').textContent='Заявка принята';
+  $('#okText').textContent=`${name?name+', с':'С'}пасибо! Я свяжусь с вами (${via.toLowerCase()}) по номеру ${tel.value.trim()}, назову цену для ${car.value.trim()} и договоримся на субботу или воскресенье.`;
+ }else{
+  $('#qbox .ok h3').textContent='Почти готово';
+  $('#okText').textContent='Не получилось отправить заявку с сайта. Нажмите «Отправить в WhatsApp» — текст заявки уже заполнен — или просто позвоните.';
+ }
+ $('#okWa').textContent=sent?'Продублировать в WhatsApp':'Отправить в WhatsApp';
  $('#qbox').classList.add('sent');$('#qbox').scrollIntoView({block:'center'})});
 
 const RV=[['Андрей','VW Passat B6','Сиденья после двух детей были в ужасном состоянии. Забрал машину утром, вечером привёз — как новые, без запаха сырости.'],['Ольга','Renault Duster','Возим собаку, шерсть была везде. Вычистил полностью, даже в щелях. И не пришлось никуда ехать.'],['Сергей','Skoda Octavia A7','Готовил машину к продаже. После химчистки продал за неделю и без торга по салону.']];
