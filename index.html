@@ -564,7 +564,7 @@ const mkTags=(el,list,single,def)=>{el.innerHTML=list.map((t,i)=>`<button type="
 mkTags($('#tags'),['Пятна','Запах','Шерсть','Грязь после зимы','Продаю авто','Просто освежить'],false,-1);
 mkTags($('#via'),['Позвонить','Viber','Telegram','WhatsApp'],true,0);
 const picked=el=>[...el.querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent);
-const track=t=>{try{if(t==='lead'){window.fbq&&fbq('track','Lead');window.ym&&ym(114963049,'reachGoal','lead_form')}else{window.fbq&&fbq('track','Contact');window.ym&&ym(114963049,'reachGoal','contact_click')}}catch(_){}};
+const track=t=>{try{if(t==='lead'){window.fbq&&fbq('track','Lead',{content_name:'Заявка с сайта'});window.ym&&ym(114963049,'reachGoal','lead_form')}else{window.fbq&&fbq('track','Contact');window.ym&&ym(114963049,'reachGoal','contact_click')}}catch(_){}};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"],a[href^="viber:"],a[href*="t.me/"],a[href*="wa.me/"]');if(a)track('contact')});
 const LEAD_URL='https://whrxfqhmtgmyjpdegffm.supabase.co/functions/v1/nesvizh-lead';
 $('#lead').addEventListener('submit',async e=>{e.preventDefault();
