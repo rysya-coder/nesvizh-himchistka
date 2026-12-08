@@ -129,6 +129,8 @@ img{display:block;max-width:100%}
 .pk ul{list-style:none;margin:0;padding:28px 0 0;border-top:1px solid rgba(255,255,255,.1);display:grid;gap:14px;flex:1}
 .hi ul{border-color:rgba(255,255,255,.3)}
 .pk li{display:flex;gap:12px;align-items:center;font-size:15px}
+.ssn{display:block;font-style:normal;font-size:12px;color:var(--or);margin-top:3px}
+.pk .hi .ssn{color:rgba(255,255,255,.85)}
 .pk li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--or);flex:none}
 .hi li::before{background:#fff}
 
@@ -395,9 +397,9 @@ footer b{font:500 13px Unbounded;color:#fff}
 <section class="band" id="prices">
  <div class="wrap">
   <div class="headrow"><div><p class="kick">/ Пакеты и цены</p><h2 class="h h2">Выберите пакет</h2></div>
-   <div class="seg" id="seg" role="group" aria-label="Класс автомобиля"><button aria-pressed="true" data-c="0">Легковой</button><button aria-pressed="false" data-c="1">Кроссовер</button><button aria-pressed="false" data-c="2">Минивэн</button></div></div>
+</div>
   <div class="pk" id="pk"></div>
-  <p class="note">* Точную цену назову по телефону — она зависит от размера машины и состояния салона. Забор и возврат авто обсуждаем при звонке.</p>
+  <p class="note">* Цены «от» — для легкового авто. Точную цену назову по телефону: она зависит от размера машины и состояния салона. Мойку кузова, чистку дисков и удаление битума делаю в сезон — с марта по ноябрь. Забор и возврат авто обсуждаем при звонке.</p>
  </div>
 </section>
 
@@ -519,15 +521,14 @@ $('#crStripes').innerHTML=Array.from({length:18},(_,i)=>`<rect x="${i*10}" y="-4
 const SIT=[['Продаёте авто','Чистый салон — аргумент в торге. Машину покупают быстрее и дороже.'],['Купили б/у','Не хотите ездить в чужой грязи и запахах прошлого владельца.'],['Дети в машине','Крошки, сок, следы от кресла и обуви на спинках сидений.'],['Возите собаку','Шерсть въелась в ворс, запах не уходит даже с ароматизатором.'],['Пролили или курили','Кофе, молоко, табак. Убираю пятно и запах, а не маскирую.'],['После зимы','Соль, песок, мокрые ковры. Привожу салон в порядок к весне.']];
 $('#sit').innerHTML=SIT.map(([t,d],i)=>`<div class="card${i===2?' hi':''}"><div><h3>${t}</h3></div><div class="bot"><p>${d}</p><span class="num">0${i+1}</span></div></div>`).join('');
 
-const SVC=[['Химчистка салона','сиденья, потолок, пол, двери, багажник','seat-work'],['Детейлинг-мойка','ручная двухфазная мойка кузова','foam'],['Чистка и уход за кожей','очистка + питательный крем','leather'],['Удаление запахов','табак, животные, сырость','interior'],['Диски и битум','диски, арки, следы насекомых','tire']];
-$('#svc').innerHTML=SVC.map(([n,d,img],i)=>`<a class="srow${i===0?' on':''}" href="#form"><span class="n">0${i+1}</span><h3>${n}</h3><span class="pic pill"><img src="img/${img}.jpg" alt="" loading="lazy"></span><span class="sp"></span><span class="d">${d}</span><span class="p">от ХХ BYN</span></a>`).join('');
+const SEASON='сезонно: март – ноябрь';
+const SVC=[['Химчистка салона','сиденья, потолок, пол, двери, багажник','seat-work',100],['Детейлинг-мойка','ручная двухфазная мойка кузова','foam',50,1],['Чистка и уход за кожей','очистка + питательный крем','leather',40],['Удаление запахов','табак, животные, сырость','interior',40],['Диски и битум','диски, арки, следы насекомых','tire',40,1]];
+$('#svc').innerHTML=SVC.map(([n,d,img,pr,ss],i)=>`<a class="srow${i===0?' on':''}" href="#form"><span class="n">0${i+1}</span><h3>${n}</h3><span class="pic pill"><img src="img/${img}.jpg" alt="" loading="lazy"></span><span class="sp"></span><span class="d">${d}${ss?`<em class="ssn">${SEASON}</em>`:''}</span><span class="p">от ${pr} BYN</span></a>`).join('');
 
-// цены: впишите свои [легковой, кроссовер, минивэн]
-const PK=[['Освежить','за 3–4 часа',['ХХ','ХХ','ХХ'],['Детейлинг-мойка кузова','Уборка салона пылесосом','Чистка пластика и стёкол','Коврики']],['Комплекс','за 1 день',['ХХ','ХХ','ХХ'],['Полная химчистка салона','Потолок, сиденья, пол, двери','Багажник','Детейлинг-мойка кузова','Сушка салона']],['Перед продажей','за 1 день',['ХХ','ХХ','ХХ'],['Всё из «Комплекса»','Удаление запахов','Чистка дисков и арок','Удаление битума']]];
-let cls=0;
-const drawPk=()=>{$('#pk').innerHTML=PK.map(([n,t,p,b],i)=>`<div class="card${i===1?' hi':''}"><div class="top"><h3>${n}</h3>${i===1?'<span class="tag">Чаще всего</span>':''}</div><div><div class="price">от ${p[cls]} BYN</div><div class="time">${t}</div></div><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${i===1?'btn-light':'btn-ghost'}" href="#form" data-pk="${n}">Оставить заявку <span class="arr">→</span></a></div>`).join('')};
+// цены «от»; пункты со * — сезонные (март–ноябрь)
+const PK=[['Освежить','за 3–4 часа',50,['*Детейлинг-мойка кузова','Уборка салона пылесосом','Чистка пластика и стёкол','Коврики']],['Комплекс','за 1 день',150,['Полная химчистка салона','Потолок, сиденья, пол, двери','Багажник','*Детейлинг-мойка кузова','Сушка салона']],['Перед продажей','за 1 день',200,['Всё из «Комплекса»','Удаление запахов','*Чистка дисков и арок','*Удаление битума']]];
+const drawPk=()=>{$('#pk').innerHTML=PK.map(([n,t,p,b],i)=>`<div class="card${i===1?' hi':''}"><div class="top"><h3>${n}</h3>${i===1?'<span class="tag">Чаще всего</span>':''}</div><div><div class="price">от ${p} BYN</div><div class="time">${t}</div></div><ul>${b.map(x=>x[0]==='*'?`<li><span>${x.slice(1)}<em class="ssn">${SEASON}</em></span></li>`:`<li>${x}</li>`).join('')}</ul><a class="btn ${i===1?'btn-light':'btn-ghost'}" href="#form" data-pk="${n}">Оставить заявку <span class="arr">→</span></a></div>`).join('')};
 drawPk();
-$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cls=+b.dataset.c;$('#seg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawPk()});
 $('#pk').addEventListener('click',e=>{const a=e.target.closest('[data-pk]');if(!a)return;const s=$('#fWhat');const m={'Освежить':2,'Комплекс':0,'Перед продажей':3}[a.dataset.pk];if(m!=null)s.selectedIndex=m});
 
 const ba=$('#ba'),baR=$('#baR');
