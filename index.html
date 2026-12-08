@@ -310,6 +310,26 @@ footer b{font:500 13px Unbounded;color:#fff}
  footer .wrap{flex-direction:column;align-items:flex-start;padding-bottom:110px}
 }
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1032930805821571');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1032930805821571&ev=PageView&noscript=1" alt=""></noscript>
+<!-- /Meta Pixel -->
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114963049', 'ym');
+    ym(114963049, 'init', {ssr:true, webvisor:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114963049" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -544,6 +564,8 @@ const mkTags=(el,list,single,def)=>{el.innerHTML=list.map((t,i)=>`<button type="
 mkTags($('#tags'),['Пятна','Запах','Шерсть','Грязь после зимы','Продаю авто','Просто освежить'],false,-1);
 mkTags($('#via'),['Позвонить','Viber','Telegram','WhatsApp'],true,0);
 const picked=el=>[...el.querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent);
+const track=t=>{try{if(t==='lead'){window.fbq&&fbq('track','Lead');window.ym&&ym(114963049,'reachGoal','lead_form')}else{window.fbq&&fbq('track','Contact');window.ym&&ym(114963049,'reachGoal','contact_click')}}catch(_){}};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"],a[href^="viber:"],a[href*="t.me/"],a[href*="wa.me/"]');if(a)track('contact')});
 const LEAD_URL='https://whrxfqhmtgmyjpdegffm.supabase.co/functions/v1/nesvizh-lead';
 $('#lead').addEventListener('submit',async e=>{e.preventDefault();
  const tel=$('#fTel'),car=$('#fCar');const okTel=tel.value.replace(/\D/g,'').length>=9,okCar=car.value.trim().length>1;
@@ -559,6 +581,7 @@ $('#lead').addEventListener('submit',async e=>{e.preventDefault();
  btn.disabled=false;btn.innerHTML=label;
  $('#okWa').href='https://wa.me/375291473380?text='+encodeURIComponent(msg);
  if(sent){
+  track('lead');
   $('#qbox .ok h3').textContent='Заявка принята';
   $('#okText').textContent=`${name?name+', с':'С'}пасибо! Я свяжусь с вами (${via.toLowerCase()}) по номеру ${tel.value.trim()}, назову цену для ${car.value.trim()} и договоримся на субботу или воскресенье.`;
  }else{
